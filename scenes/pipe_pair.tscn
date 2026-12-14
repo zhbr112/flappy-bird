@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/pipe_pair.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/pipe.png" id="2_pipe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(64, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_score"]
+size = Vector2(10, 170)
+
+[node name="PipePair" type="Area2D" groups=["pipe"]]
+collision_layer = 2
+collision_mask = 1
+monitoring = false
+script = ExtResource("1_script")
+
+[node name="TopPipe" type="Sprite2D" parent="."]
+texture = ExtResource("2_pipe")
+
+[node name="BottomPipe" type="Sprite2D" parent="."]
+texture = ExtResource("2_pipe")
+flip_v = true
+
+[node name="TopShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="BottomShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="ScoreArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 1
+monitorable = false
+
+[node name="ScoreShape" type="CollisionShape2D" parent="ScoreArea"]
+shape = SubResource("RectangleShape2D_score")
