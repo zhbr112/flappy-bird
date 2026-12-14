@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/background.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ground.png" id="3_ground"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://scripts/ground.gd" id="5_ground_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1200, 112)
+
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(240, 400)
+texture = ExtResource("2_background")
+
+[node name="Pipes" type="Node2D" parent="."]
+
+[node name="Ground" type="Node2D" parent="."]
+script = ExtResource("5_ground_script")
+
+[node name="FirstTile" type="Sprite2D" parent="Ground"]
+position = Vector2(240, 744)
+texture = ExtResource("3_ground")
+
+[node name="SecondTile" type="Sprite2D" parent="Ground"]
+position = Vector2(720, 744)
+texture = ExtResource("3_ground")
+
+[node name="GroundZone" type="Area2D" parent="Ground" groups=["ground"]]
+position = Vector2(240, 744)
+collision_layer = 4
+collision_mask = 1
+monitoring = false
+
+[node name="GroundShape" type="CollisionShape2D" parent="Ground/GroundZone"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(140, 360)
