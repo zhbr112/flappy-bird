@@ -12,11 +12,13 @@ const FIRST_SPAWN_DELAY = 0.6
 const PLAYER_START = Vector2(140, 360)
 
 var state = State.MENU
+var score = 0
 var spawn_timer = 0.0
 
 @onready var player = $Player
 @onready var pipes = $Pipes
 @onready var ground = $Ground
+@onready var score_label = $HUD/ScoreLabel
 @onready var menu_panel = $HUD/MenuPanel
 @onready var play_button = $HUD/MenuPanel/PlayButton
 
@@ -45,8 +47,11 @@ func _unhandled_input(event):
 
 func start_game():
 	clear_pipes()
+	score = 0
 	spawn_timer = FIRST_SPAWN_DELAY
 	state = State.PLAYING
+	score_label.text = "0"
+	score_label.visible = true
 	menu_panel.visible = false
 	play_button.release_focus()
 	player.start(PLAYER_START)
@@ -55,7 +60,9 @@ func start_game():
 func return_to_menu():
 	clear_pipes()
 	state = State.MENU
+	score = 0
 	spawn_timer = 0.0
+	score_label.visible = false
 	menu_panel.visible = true
 	ground.is_moving = false
 	player.return_to_menu()
@@ -65,12 +72,19 @@ func spawn_pipe(gap_center, x_position):
 	pipes.add_child(pipe)
 	pipe.position = Vector2(x_position, 0)
 	pipe.setup_gap(gap_center, GAP_SIZE)
+	pipe.scored.connect(_on_pipe_scored)
 	return pipe
 
 func clear_pipes():
 	for pipe in pipes.get_children():
 		pipes.remove_child(pipe)
 		pipe.queue_free()
+
+func _on_pipe_scored():
+	if state != State.PLAYING:
+		return
+	score += 1
+	score_label.text = str(score)
 
 func _on_player_hit():
 	if state != State.PLAYING:
